@@ -158,11 +158,11 @@ python run.py
 ```
 API will be available at:
 ```
-→ http://127.0.0.1:5000/
+http://127.0.0.1:5000/
 ```
 Swagger UI (interactive documentation):
 ```
-→ http://127.0.0.1:5000/swagger/
+http://127.0.0.1:5000/swagger/
 ```
 
 ## Swagger UI
@@ -172,6 +172,7 @@ Swagger UI (interactive documentation):
 - Click auth --> login API --> copy the token that is inside double quotation marks
 - Click Authorize button
 - Enter JWT token in format:
+  
 ```
 Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
