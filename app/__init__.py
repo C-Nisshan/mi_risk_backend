@@ -4,9 +4,11 @@ from app.db import create_database_if_not_exists
 from .routes.food_routes import api as food_ns
 from .routes.auth_routes import api as auth_ns
 from .routes.mi_risk_routes import api as mi_ns
+from flask_cors import CORS
 
 def create_app():
     app = Flask(__name__)
+    CORS(app)
 
     # Ensure DB exists
     create_database_if_not_exists()

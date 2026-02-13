@@ -11,3 +11,4 @@ python-dotenv
 mysql-connector-python
 joblib
 scikit-learn
+flask-cors
