@@ -2,11 +2,10 @@ from pathlib import Path
 import tensorflow as tf
 from tensorflow.keras import layers, models
 import json
-from app.config import Config
 
 # ===== Base Directory =====
 BASE_DIR = Path(__file__).resolve().parent
-DATASET_PATH = BASE_DIR / Config.DATASET_PATH
+DATASET_PATH = BASE_DIR / "dataset" / "Food11"
 
 TRAIN_PATH = DATASET_PATH / "training"
 VAL_PATH = DATASET_PATH / "validation"

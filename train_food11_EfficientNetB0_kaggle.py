@@ -17,7 +17,7 @@ print("GPU:", tf.config.list_physical_devices('GPU'))
 # DATASET PATH (Kaggle)
 # ==========================================
 
-# DATASET_PATH = Path("/kaggle/input/datasets/your_Kaggle_username/food11-dataset")
+# DATASET_PATH = Path("/kaggle/input/datasets/your_Kaggle_username/food11-image-dataset")
 DATASET_PATH = Path(Config.KAGGLE_DATASET_PATH)
 
 TRAIN_PATH = DATASET_PATH / "training"

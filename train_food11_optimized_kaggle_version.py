@@ -22,7 +22,7 @@ print("GPU Available:", tf.config.list_physical_devices('GPU'))
 # DATASET PATH (VERIFY THIS FIRST)
 # ==========================================
 
-# DATASET_PATH = Path("/kaggle/input/datasets/uour_kaggle_username/food11-dataset")
+# DATASET_PATH = Path("/kaggle/input/datasets/uour_kaggle_username/food11-image-dataset")
 DATASET_PATH = Path(Config.KAGGLE_DATASET_PATH)
 
 print("Dataset exists:", DATASET_PATH.exists())
