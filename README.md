@@ -236,3 +236,10 @@ Example images from the dataset typically include:
 - Seafood → shrimp, fish fillet, sushi
 - Soup → tomato soup, noodle soup
 - Vegetable/Fruit → broccoli, apple, mixed salad
+
+## Notes
+- Edamam API support is optional — USDA is used by default
+- Supported image formats: JPEG, PNG
+- Weight must be provided in grams (?weight=XXX)
+- JWT tokens expire after 24 hours (default)
+- Make sure images are properly oriented (most models expect RGB 224×224 or similar)
