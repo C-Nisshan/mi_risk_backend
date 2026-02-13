@@ -19,7 +19,7 @@ This project provides a **REST API** to:
 - [Running the Application](#running-the-application)
 - [Swagger UI](#swagger-ui)
 - [Testing the APIs](#testing-the-apis)
-- [Supported Food Classes (from Food-11 Dataset)](#supported-food-classes)
+- [Supported Food Classes (from Food-11 Dataset)](#supported-food-classes-from-food-11-dataset)
 - [Notes](#notes)
 
 ---
@@ -207,7 +207,7 @@ Example response:
   "total_fat_grams": 15
 }
 ```
-### Supported Food Classes (from Food-11 Dataset)
+## Supported Food Classes (from Food-11 Dataset)
 
 The image classification model is trained on the **Food-11** dataset, which contains ~16,643 images across **11 major food categories**. The predicted food label will be one of these classes:
 
