@@ -75,7 +75,7 @@ FLASK_ENV=development
 ```
 ## Project Structure
 ```
-FOOD-MI-BACKEND/
+food-fat-backend/
 ├── app/
 │   ├── __init__.py               # create_app() + blueprint/namespace registration
 │   ├── config.py                 # Configuration loader
