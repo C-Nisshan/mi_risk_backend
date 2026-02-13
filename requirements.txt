@@ -1,5 +1,6 @@
 flask
 flask-restx
+flask-jwt-extended
 tensorflow
 numpy
 pandas
@@ -7,3 +8,6 @@ opencv-python
 pillow
 requests
 python-dotenv
+mysql-connector-python
+joblib
+scikit-learn

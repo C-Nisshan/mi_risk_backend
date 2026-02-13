@@ -47,17 +47,35 @@ USDA_API_KEY = Config.USDA_API_KEY
 SEARCH_URL = "https://api.nal.usda.gov/fdc/v1/foods/search"
 DETAIL_URL = "https://api.nal.usda.gov/fdc/v1/food/{}"
 
+# -------------------------
+# Map Food11 classes to USDA FDC IDs
+# -------------------------
+FOOD_USDA_FDC_ID = {
+    "Bread": 18069,       # Bread, white, commercially prepared
+    "Egg": 1123,          # Example: Egg, fried, cooked, large (replace with correct FDC ID)
+    "Meat": 13362,        # Beef, ground, cooked
+    "Pasta": 20087,       # Pasta, cooked, unenriched
+    "Pizza": 21136,       # Pizza, cheese
+    "Rice": 20444,        # Rice, white, cooked
+    "Soup": 6203,         # Soup, chicken noodle, canned
+    "Vegetable": 11090,   # Broccoli, raw
+    "Dessert": 19162,     # Cake, chocolate
+    "Seafood": 15076,     # Salmon, cooked
+    "Sandwich": 28047,    # Sandwich, ham and cheese
+}
+
 def get_fat_content(food_name, weight_grams):
     try:
         # Clean model output
-        food_name = food_name.lower().replace("_", " ")
+        key = food_name.lower()
+        usda_name = FOOD_USDA_FDC_ID.get(key, key)  # fallback to original name
 
         # -------------------------
         # STEP 1: Search for food
         # -------------------------
         search_params = {
             "api_key": USDA_API_KEY,
-            "query": food_name,
+            "query": usda_name,
             "pageSize": 1
         }
 
@@ -80,7 +98,6 @@ def get_fat_content(food_name, weight_grams):
 
         nutrients = detail_data.get("foodNutrients", [])
 
-        # Find Total Fat (nutrient name varies slightly)
         fat_per_100g = None
         for nutrient in nutrients:
             name = nutrient.get("nutrient", {}).get("name", "")
@@ -91,9 +108,7 @@ def get_fat_content(food_name, weight_grams):
         if fat_per_100g is None:
             return None
 
-        # USDA values are usually per 100g
         fat_total = (fat_per_100g / 100) * weight_grams
-
         return round(fat_total, 2)
 
     except Exception as e:
