@@ -19,7 +19,7 @@ This project provides a **REST API** to:
 - [Running the Application](#running-the-application)
 - [Swagger UI](#swagger-ui)
 - [Testing the APIs](#testing-the-apis)
-- [USDA Food Mapping](#usda-food-mapping)
+- [Supported Food Classes (from Food-11 Dataset)](#supported-food-classes)
 - [Notes](#notes)
 
 ---
@@ -237,6 +237,22 @@ Example images from the dataset typically include:
 - Seafood → shrimp, fish fillet, sushi
 - Soup → tomato soup, noodle soup
 - Vegetable/Fruit → broccoli, apple, mixed salad
+
+```
+FOOD_USDA_FDC_ID = {
+    "Bread":           18069,  # Bread, white, commercially prepared
+    "Dairy product":   1009,   # Cheese, cheddar (example – adjust as needed)
+    "Dessert":         19162,  # Cake, chocolate (example)
+    "Egg":             1123,   # Egg, whole, fried (example)
+    "Fried food":      1145,   # Chicken, fried (example – often mapped to fried items)
+    "Meat":            13362,  # Beef, ground, cooked
+    "Noodles/Pasta":   20087,  # Pasta, cooked, unenriched
+    "Rice":            20444,  # Rice, white, cooked
+    "Seafood":         15076,  # Salmon, cooked
+    "Soup":            6203,   # Soup, chicken noodle, canned
+    "Vegetable/Fruit": 11090,  # Broccoli, raw (example – many use average or specific)
+}
+```
 
 ## Notes
 - Edamam API support is optional — USDA is used by default
