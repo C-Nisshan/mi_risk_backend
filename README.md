@@ -14,13 +14,13 @@ This project provides a **REST API** to:
 - [Environment Variables](#environment-variables)
 - [Project Structure](#project-structure)
 - [Installation](#installation)
+- [Generating a Secure JWT Secret Key](#generating-a-secure-jwt-secret-key)
 - [Database Setup](#database-setup)
 - [Running the Application](#running-the-application)
 - [Swagger UI](#swagger-ui)
 - [Testing the APIs](#testing-the-apis)
 - [USDA Food Mapping](#usda-food-mapping)
 - [Notes](#notes)
-- [Generating a Secure JWT Secret Key](#generating-a-secure-jwt-secret-key)
 
 ---
 
