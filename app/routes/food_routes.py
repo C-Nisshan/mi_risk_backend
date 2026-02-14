@@ -65,3 +65,23 @@ class FoodPrediction(Resource):
             "weight_grams": weight,
             "total_fat_grams": fat
         }
+
+@api.route('/fat/today')
+class TodayFat(Resource):
+    
+    @api.doc(security='BearerAuth')
+    @token_required
+    def get(self):
+        from datetime import date
+        today = date.today()
+        user_id = request.user_id  # <-- get user ID from the request set in decorator
+        
+        db.cursor.execute("""
+            SELECT COALESCE(SUM(total_fat_grams), 0) as total_fat
+            FROM food_logs
+            WHERE user_id = %s
+              AND log_date = %s
+        """, (user_id, today))
+        
+        result = db.cursor.fetchone()
+        return {'daily_fat_intake_g': float(result['total_fat'])}, 200
