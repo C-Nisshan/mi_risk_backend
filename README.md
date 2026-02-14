@@ -104,8 +104,8 @@ food-fat-backend/
 
 ### Clone the repository
 ```
-git clone https://github.com/C-Nisshan/FOOD-MI-BACKEND.git
-cd FOOD-MI-BACKEND
+git clone https://github.com/C-Nisshan/food-fat-backend.git
+cd food-fat-backend
 ```
 
 ### Create and activate virtual environment
