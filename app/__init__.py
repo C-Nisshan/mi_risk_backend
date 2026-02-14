@@ -5,6 +5,7 @@ from .routes.food_routes import api as food_ns
 from .routes.auth_routes import api as auth_ns
 from .routes.mi_risk_routes import api as mi_ns
 from flask_cors import CORS
+from .routes.profile_routes import api as profile_ns
 
 def create_app():
     app = Flask(__name__)
@@ -36,5 +37,6 @@ def create_app():
     api.add_namespace(food_ns, path="/api/food")
     api.add_namespace(auth_ns, path="/api/auth")
     api.add_namespace(mi_ns, path="/api/mi")
+    api.add_namespace(profile_ns, path="/api/profile")
 
     return app
