@@ -27,7 +27,6 @@ class Database:
     def __new__(cls):
         if cls._instance is None:
             try:
-                # Ensure DB exists BEFORE connecting
                 create_database_if_not_exists()
 
                 cls._instance = super(Database, cls).__new__(cls)
@@ -43,8 +42,9 @@ class Database:
 
                 print("Database connection established")
 
-                # Create tables after connection
+                # Create + migrate tables
                 cls._instance.create_tables()
+                cls._instance.migrate_food_logs()
 
             except Error as e:
                 print("Error connecting to database:", e)
@@ -61,6 +61,9 @@ class Database:
             self.conn.close()
         Database._instance = None
 
+    # -------------------------
+    # CREATE TABLES
+    # -------------------------
     def create_tables(self):
         try:
             # Users table
@@ -74,7 +77,7 @@ class Database:
             )
             """)
 
-            # Food logs table
+            # Food logs table (UPDATED STRUCTURE)
             self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS food_logs (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -82,13 +85,27 @@ class Database:
                 food_name VARCHAR(100),
                 confidence FLOAT,
                 weight_grams FLOAT,
-                total_fat_grams FLOAT,
+
+                -- Context
+                cooking_method VARCHAR(20) DEFAULT 'unknown',
+                added_fat_level VARCHAR(10) DEFAULT 'none',
+
+                -- Saturated fat breakdown
+                sat_fat_base_g DECIMAL(6,3) DEFAULT 0.000,
+                sat_fat_oil_g DECIMAL(6,3) DEFAULT 0.000,
+                sat_fat_total_g DECIMAL(6,3) DEFAULT 0.000,
+
+                -- Metadata
+                fdc_id INT DEFAULT NULL,
+                data_source VARCHAR(50) DEFAULT NULL,
+
                 log_date DATE DEFAULT (CURRENT_DATE),
+
                 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
             )
             """)
 
-            # MI risk data table
+            # MI risk data table (unchanged)
             self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS mi_risk_data (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -123,3 +140,38 @@ class Database:
 
         except Error as e:
             print("Error creating tables:", e)
+
+    # -------------------------
+    # MIGRATION (IMPORTANT)
+    # -------------------------
+    def migrate_food_logs(self):
+        try:
+            # Drop old column if exists
+            self.cursor.execute("""
+                ALTER TABLE food_logs
+                DROP COLUMN IF EXISTS saturated_fat_grams
+            """)
+
+            # Add new columns safely
+            self.cursor.execute("""
+                ALTER TABLE food_logs
+                ADD COLUMN IF NOT EXISTS cooking_method VARCHAR(20) DEFAULT 'unknown',
+                ADD COLUMN IF NOT EXISTS added_fat_level VARCHAR(10) DEFAULT 'none',
+                ADD COLUMN IF NOT EXISTS sat_fat_base_g DECIMAL(6,3) DEFAULT 0.000,
+                ADD COLUMN IF NOT EXISTS sat_fat_oil_g DECIMAL(6,3) DEFAULT 0.000,
+                ADD COLUMN IF NOT EXISTS sat_fat_total_g DECIMAL(6,3) DEFAULT 0.000,
+                ADD COLUMN IF NOT EXISTS fdc_id INT DEFAULT NULL,
+                ADD COLUMN IF NOT EXISTS data_source VARCHAR(50) DEFAULT NULL
+            """)
+
+            # Create index
+            self.cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_food_logs_user_date
+                ON food_logs (user_id, log_date)
+            """)
+
+            self.conn.commit()
+            print("Food logs migration completed.")
+
+        except Error as e:
+            print("Migration error:", e)
