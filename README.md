@@ -2,7 +2,7 @@
 
 A full-stack application combining food image recognition, saturated fat estimation, and myocardial infarction (MI) risk prediction.
 
-- **Backend** — Flask REST API (`food-fat-backend/`)
+- **Backend** — Flask REST API (`mi_risk_backend/`)
 - **Frontend** — React + Vite SPA (`mi_risk_frontend/`)
 
 ---
@@ -83,7 +83,7 @@ Output  — mi_risk_category (Low/Moderate/High) + mi_risk_percentage + top_risk
 
 ### Environment Variables
 
-Create a `.env` file in `food-fat-backend/` (copy from `.env.example`):
+Create a `.env` file in `mi_risk_backend/` (copy from `.env.example`):
 
 ```env
 # =========================
@@ -129,7 +129,7 @@ FLASK_ENV=development
 ### Project Structure (Backend)
 
 ```
-food-fat-backend/
+mi_risk_backend/
 ├── app/
 │   ├── __init__.py                    # create_app() — Flask + CORS + Swagger + Namespaces
 │   ├── config.py                      # Loads all env variables via dotenv
@@ -173,8 +173,8 @@ food-fat-backend/
 
 ```bash
 # Clone the repository
-git clone https://github.com/C-Nisshan/food-fat-backend.git
-cd food-fat-backend
+git clone https://github.com/C-Nisshan/mi_risk_backend.git
+cd mi_risk_backend
 
 # Create and activate virtual environment
 python -m venv venv
@@ -324,7 +324,7 @@ For production, update two things:
 export const API_BASE = "https://your-backend-domain.com/api";
 ```
 
-**2. `food-fat-backend/app/__init__.py` — allow your frontend domain:**
+**2. `mi_risk_backend/app/__init__.py` — allow your frontend domain:**
 
 ```python
 CORS(app, origins=["https://your-frontend-domain.com"])
