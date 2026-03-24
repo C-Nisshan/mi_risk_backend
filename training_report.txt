@@ -1,0 +1,130 @@
+MI RISK MODEL — TRAINING REPORT
+============================================================
+
+════════════════════════════════════════════════════════════
+CLASSIFICATION — MI_Risk_Category (Low / Moderate / High)
+════════════════════════════════════════════════════════════
+
+────────────────────────────────────────
+Model        : XGBoost
+CV F1 macro  : 0.8496 ± 0.0144
+Test Accuracy: 0.8640  (86.40%)
+Test F1 macro: 0.8567
+Test F1 wgtd : 0.8649
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.90      0.86      0.88       266
+    Moderate       0.76      0.80      0.78       295
+        High       0.92      0.91      0.92       439
+
+    accuracy                           0.86      1000
+   macro avg       0.86      0.86      0.86      1000
+weighted avg       0.87      0.86      0.86      1000
+
+Confusion Matrix:
+[[228  38   0]
+ [ 26 235  34]
+ [  0  38 401]]
+
+
+────────────────────────────────────────
+Model        : RandomForest
+CV F1 macro  : 0.8041 ± 0.0119
+Test Accuracy: 0.8080  (80.80%)
+Test F1 macro: 0.8002
+Test F1 wgtd : 0.8100
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.86      0.82      0.84       266
+    Moderate       0.66      0.72      0.69       295
+        High       0.89      0.87      0.88       439
+
+    accuracy                           0.81      1000
+   macro avg       0.80      0.80      0.80      1000
+weighted avg       0.81      0.81      0.81      1000
+
+Confusion Matrix:
+[[217  49   0]
+ [ 35 211  49]
+ [  0  59 380]]
+
+
+────────────────────────────────────────
+Model        : GradientBoosting
+CV F1 macro  : 0.8414 ± 0.0133
+Test Accuracy: 0.8460  (84.60%)
+Test F1 macro: 0.8373
+Test F1 wgtd : 0.8468
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.87      0.85      0.86       266
+    Moderate       0.73      0.76      0.74       295
+        High       0.91      0.90      0.91       439
+
+    accuracy                           0.85      1000
+   macro avg       0.84      0.84      0.84      1000
+weighted avg       0.85      0.85      0.85      1000
+
+Confusion Matrix:
+[[226  40   0]
+ [ 34 224  37]
+ [  0  43 396]]
+
+════════════════════════════════════════════════════════════
+REGRESSION — MI_Risk_Percentage (0–100)
+════════════════════════════════════════════════════════════
+
+────────────────────────────────────────
+Model : XGBoost
+MAE   : 4.728 percentage points
+R²    : 0.9469
+
+
+────────────────────────────────────────
+Model : RandomForest
+MAE   : 6.857 percentage points
+R²    : 0.8880
+
+
+────────────────────────────────────────
+Model : GradientBoosting
+MAE   : 4.792 percentage points
+R²    : 0.9464
+
+
+════════════════════════════════════════════════════════════
+BEST MODELS SELECTED
+════════════════════════════════════════════════════════════
+Classifier : XGBoost  (F1 macro=0.8567, Accuracy=86.40%)
+Regressor  : XGBoost  (MAE=4.728, R²=0.9469)
+
+
+Feature Importance — XGBoost
+────────────────────────────────────────
+  Obesity                                0.4583  ███████████████████████████
+  Diabetes                               0.0577  ███
+  BMI                                    0.0510  ███
+  Age                                    0.0502  ███
+  Systolic                               0.0396  ██
+  Smoking                                0.0385  ██
+  fat_cholesterol_index                  0.0383  ██
+  Diastolic                              0.0352  ██
+  Family History                         0.0341  ██
+  Cholesterol                            0.0269  █
+  Triglycerides                          0.0246  █
+  Daily_Fat_Intake_g                     0.0202  █
+  activity_sedentary_ratio               0.0198  █
+  Exercise Hours Per Week                0.0185  █
+  Alcohol Consumption                    0.0164  
+  Physical Activity Days Per Week        0.0131  
+  Sleep Hours Per Day                    0.0125  
+  pulse_pressure                         0.0120  
+  cholesterol_bmi_ratio                  0.0119  
+  Sedentary Hours Per Day                0.0117  
+  Heart Rate                             0.0095  

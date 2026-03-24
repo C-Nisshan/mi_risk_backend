@@ -1,3 +1,5 @@
+# app/routes/auth_routes.py file.
+
 from flask_restx import Namespace, Resource, fields
 from flask import request
 from werkzeug.security import generate_password_hash, check_password_hash
