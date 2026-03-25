@@ -1,3 +1,4 @@
+'''
 # ==========================================
 # FOOD11 TRAINING - OPTIMIZED KAGGLE VERSION
 # ==========================================
@@ -196,3 +197,4 @@ with open("/kaggle/working/classes.json", "w") as f:
     json.dump(class_names, f)
 
 print("\nModel Saved Successfully in /kaggle/working/")
+'''
