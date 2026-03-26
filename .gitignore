@@ -7,8 +7,8 @@ __pycache__/
 *.pyc
 
 # Dataset
-dataset/
-dataset/Food11/
+#dataset/
+#dataset/Food11/
 
 # Models
 # *.keras
